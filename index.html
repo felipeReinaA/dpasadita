@@ -49,7 +49,7 @@ details[open] .chev{transform:rotate(180deg)}
 </script>
 </head>
 <body class="bg-soft text-navy antialiased">
-<div id="bg" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden"><div style="background-image:url(img/capa-pollo.webp)"></div><div style="background-image:url(img/capa-chorizo.webp);background-position-x:300px"></div><div style="background-image:url(img/capa-empanada.webp);background-position-x:0px"></div></div>
+<div id="bg" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden"><div style="background-image:url(img/capa-patron.webp)"></div></div>
 
 <header class="sticky top-0 z-40 border-b border-white/50 bg-white/50 shadow-[0_4px_30px_rgba(0,27,72,.08)] backdrop-blur-xl backdrop-saturate-150">
  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 sm:px-6">
@@ -180,7 +180,7 @@ details[open] .chev{transform:rotate(180deg)}
  function sel(t){tabs.forEach(function(x){var s=x===t;on(x,s);document.getElementById(x.getAttribute('aria-controls')).hidden=!s})}
  tabs.forEach(function(t){t.addEventListener('click',function(){sel(t)})});sel(tabs[0]);
  document.getElementById('y').textContent=new Date().getFullYear();
- var L=[].slice.call(document.querySelectorAll('#bg>div')),sp=[.12,.25,.42],tk=false;
+ var L=[].slice.call(document.querySelectorAll('#bg>div')),sp=[.3],tk=false;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   function up(){tk=false;var t=innerWidth<=640?600:900,y=window.pageYOffset;L.forEach(function(l,i){l.style.transform='translate3d(0,'+(-((y*sp[i])%t))+'px,0)'})}
   addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up();
