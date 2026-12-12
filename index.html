@@ -27,6 +27,7 @@ tailwind.config={theme:{extend:{colors:{brand:'#F2380F',gold:'#FFB800',navy:'#00
  .h2{@apply font-display text-3xl font-bold text-navy sm:text-4xl}
 }
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
+[hidden]{display:none!important}
 .wall-dark{position:relative;isolation:isolate}
 .wall-dark::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url(img/pattern-blanco.webp);background-size:520px 520px;opacity:.06}
 @media(max-width:640px){.wall-dark::before{background-size:340px 340px}}
@@ -56,7 +57,7 @@ details[open] .chev{transform:rotate(180deg)}
   <a href="#inicio" class="font-display text-2xl font-bold text-navy" aria-label="D’ Pasadita, inicio">D’<span class="text-brand">Pasadita</span></a>
   <a href="#inicio" class="shrink-0" aria-label="Logo de D’ Pasadita"><img src="img/logo-dpasadita.webp" width="560" height="658" fetchpriority="high" alt="Logo de D’ Pasadita, el trío irresistible: pollo, chorizo y empanada animados en Bogotá" class="h-12 w-auto"></a>
   <nav aria-label="Principal" class="hidden gap-6 text-sm font-bold text-mid md:flex">
-   <a class="hover:text-brand" href="#canales">Canales</a><a class="hover:text-brand" href="#catalogo">Catálogo</a><a class="hover:text-brand" href="#ubicacion">Ubicación</a><a class="hover:text-brand" href="#preguntas">Preguntas</a>
+   <a class="hover:text-brand" href="#catalogo">Menú</a><a class="hover:text-brand" href="#canales">Canales</a><a class="hover:text-brand" href="#ubicacion">Ubicación</a><a class="hover:text-brand" href="#preguntas">Preguntas</a>
   </nav>
   <a data-w="Hola D' Pasadita, quiero hacer un pedido en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm">Pedir Ahora</a>
  </div>
@@ -72,7 +73,7 @@ details[open] .chev{transform:rotate(180deg)}
    <p class="mt-4 max-w-xl text-lg text-mid">Empanadas listas para freír o pasar por la AirFryer, y chorizo con arepa. Para tu casa, tu negocio o tu próximo evento; negocios y eventos también las pueden pedir ya fritas. Sin miseria, con flow.</p>
    <div class="mt-6 flex flex-wrap gap-3">
     <a data-w="Hola D' Pasadita, quiero hacer un pedido en Bogotá" href="https://wa.me/573214887562" class="btn">Pedir por WhatsApp</a>
-    <a href="#catalogo" class="inline-flex items-center rounded-full border-2 border-navy/80 bg-white/40 px-6 py-3 font-display font-semibold text-navy shadow-[0_6px_20px_rgba(0,27,72,.12)] backdrop-blur-md hover:bg-navy hover:text-white">Ver catálogo</a>
+    <a href="#catalogo" class="inline-flex items-center rounded-full border-2 border-navy/80 bg-white/40 px-6 py-3 font-display font-semibold text-navy shadow-[0_6px_20px_rgba(0,27,72,.12)] backdrop-blur-md hover:bg-navy hover:text-white">Ver menú</a>
    </div>
   </div>
   <figure class="relative mx-auto w-full max-w-md">
@@ -84,19 +85,9 @@ details[open] .chev{transform:rotate(180deg)}
  </div>
 </section>
 
-<section id="canales" class="sec">
- <h2 class="h2 text-center">¿Para quién es tu pedido?</h2>
- <p class="mx-auto mt-2 max-w-2xl text-center text-mid">Elige tu canal y te escribimos con la mejor opción.</p>
- <div class="mt-10 grid gap-6 md:grid-cols-3">
-  <article class="card p-6"><div class="text-5xl" aria-hidden="true">🏠</div><h3 class="mt-3 font-display text-2xl font-bold">Para tu Casa</h3><p class="mt-2 flex-1 text-mid">Paquetes familiares de empanadas congeladas para tener en el congelador y resolver antojos en minutos.</p><a data-w="Hola D' Pasadita, quiero pedir paquetes para mi casa en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm mt-5">Pedir para mi casa</a></article>
-  <article class="card p-6"><div class="text-5xl" aria-hidden="true">🏪</div><h3 class="mt-3 font-display text-2xl font-bold">Para tu Negocio</h3><p class="mt-2 flex-1 text-mid">Suministro rentable para cafeterías, bares, colegios y revendedores. Congeladas o ya fritas, con precios mayoristas.</p><a data-w="Hola D' Pasadita, quiero precios mayoristas para mi negocio en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm mt-5">Cotizar mayorista</a></article>
-  <article class="card p-6"><div class="text-5xl" aria-hidden="true">🎉</div><h3 class="mt-3 font-display text-2xl font-bold">Para Eventos</h3><p class="mt-2 flex-1 text-mid">Bandejas por volumen para fiestas, reuniones familiares y eventos empresariales. Congeladas o ya fritas.</p><a data-w="Hola D' Pasadita, quiero cotizar bandejas para un evento en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm mt-5">Cotizar mi evento</a></article>
- </div>
-</section>
-
 <section id="catalogo" class="bg-white/50">
  <div class="sec">
-  <h2 class="h2 text-center">Catálogo D’ Pasadita</h2>
+  <h2 class="h2 text-center">Nuestro menú</h2>
   <p class="mx-auto mt-2 max-w-2xl text-center text-mid">Empanadas congeladas, listas para freír o AirFryer, en dos tamaños. Para negocios y eventos también las tenemos ya fritas.</p>
   <div role="tablist" aria-label="Categorías" class="mx-auto mt-8 flex max-w-md rounded-full bg-white p-1 shadow">
    <button role="tab" id="t1" aria-selected="true" aria-controls="p1" class="tab flex-1 rounded-full px-4 py-2 font-display font-semibold">Empanadas</button>
@@ -118,6 +109,16 @@ details[open] .chev{transform:rotate(180deg)}
    <article class="card"><img data-p loading="lazy" src="img/pastel-yuca.webp" width="800" height="600" alt="Pastel de yuca crocante de D’ Pasadita en Bogotá" class="h-48 w-full object-cover"><div class="flex flex-1 flex-col p-5"><span class="tag self-start">❄️ Disponible Congelado</span><h3 class="mt-3 font-display text-2xl font-bold">Pastel de Yuca</h3><p class="mt-1 flex-1 text-sm text-mid">Masa suave de yuca rellena de 1 huevo cocido completo, arroz, carne y pollo, crocante por fuera.</p><a data-w="Hola D' Pasadita, quiero pedir Pastel de Yuca" href="https://wa.me/573214887562" class="btn btn-sm mt-4">Pedir este antojo por WhatsApp</a></div></article>
    <article class="card"><img data-p loading="lazy" src="img/arepa-huevo-carne.webp" width="800" height="600" alt="Arepa de huevo con carne de D’ Pasadita en Bogotá" class="h-48 w-full object-cover"><div class="flex flex-1 flex-col p-5"><span class="tag self-start">⭐ Acompañante del Trío</span><h3 class="mt-3 font-display text-2xl font-bold">Arepa de Huevo con Carne</h3><p class="mt-1 flex-1 text-sm text-mid">Masa de peto rellena de huevo frito y carne desmechada.</p><a data-w="Hola D' Pasadita, quiero pedir Arepa de Huevo con Carne" href="https://wa.me/573214887562" class="btn btn-sm mt-4">Pedir este antojo por WhatsApp</a></div></article>
   </div>
+ </div>
+</section>
+
+<section id="canales" class="sec">
+ <h2 class="h2 text-center">¿Para quién es tu pedido?</h2>
+ <p class="mx-auto mt-2 max-w-2xl text-center text-mid">Elige tu canal y te escribimos con la mejor opción.</p>
+ <div class="mt-10 grid gap-6 md:grid-cols-3">
+  <article class="card p-6"><h3 class="flex items-center gap-2 font-display text-2xl font-bold"><span class="text-2xl" aria-hidden="true">🏠</span>Para tu Casa</h3><p class="mt-2 flex-1 text-mid">Paquetes familiares de empanadas congeladas para tener en el congelador y resolver antojos en minutos.</p><a data-w="Hola D' Pasadita, quiero pedir paquetes para mi casa en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm mt-5">Pedir para mi casa</a></article>
+  <article class="card p-6"><h3 class="flex items-center gap-2 font-display text-2xl font-bold"><span class="text-2xl" aria-hidden="true">🏪</span>Para tu Negocio</h3><p class="mt-2 flex-1 text-mid">Suministro rentable para cafeterías, bares, colegios y revendedores. Congeladas o ya fritas, con precios mayoristas.</p><a data-w="Hola D' Pasadita, quiero precios mayoristas para mi negocio en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm mt-5">Cotizar mayorista</a></article>
+  <article class="card p-6"><h3 class="flex items-center gap-2 font-display text-2xl font-bold"><span class="text-2xl" aria-hidden="true">🎉</span>Para Eventos</h3><p class="mt-2 flex-1 text-mid">Bandejas por volumen para fiestas, reuniones familiares y eventos empresariales. Congeladas o ya fritas.</p><a data-w="Hola D' Pasadita, quiero cotizar bandejas para un evento en Bogotá" href="https://wa.me/573214887562" class="btn btn-sm mt-5">Cotizar mi evento</a></article>
  </div>
 </section>
 
