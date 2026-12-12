@@ -19,7 +19,7 @@ tailwind.config={theme:{extend:{colors:{brand:'#F2380F',gold:'#FFB800',navy:'#00
 </script>
 <style type="text/tailwindcss">
 @layer components{
- .btn{@apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-display font-semibold text-white shadow-[0_4px_0_#9d2208] transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-1 active:shadow-none}
+ .btn{@apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-brand/90 px-6 py-3 font-display font-semibold text-white shadow-[0_6px_20px_rgba(242,56,15,.35)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-brand active:translate-y-0.5}
  .btn-sm{@apply px-4 py-2 text-sm}
  .card{@apply flex flex-col overflow-hidden rounded-3xl border-2 border-navy/10 bg-white shadow-sm transition hover:-translate-y-1 hover:border-gold hover:shadow-lg}
  .tag{@apply inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy}
@@ -51,8 +51,9 @@ details[open] .chev{transform:rotate(180deg)}
 <body class="bg-white text-navy antialiased">
 
 <header class="sticky top-0 z-40 border-b border-white/50 bg-white/50 shadow-[0_4px_30px_rgba(0,27,72,.08)] backdrop-blur-xl backdrop-saturate-150">
- <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+ <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 sm:px-6">
   <a href="#inicio" class="font-display text-2xl font-bold text-navy" aria-label="D’ Pasadita, inicio">D’<span class="text-brand">Pasadita</span></a>
+  <a href="#inicio" class="shrink-0" aria-label="Logo de D’ Pasadita"><img src="img/logo-dpasadita.webp" width="560" height="658" fetchpriority="high" alt="Logo de D’ Pasadita, el trío irresistible: pollo, chorizo y empanada animados en Bogotá" class="h-12 w-auto"></a>
   <nav aria-label="Principal" class="hidden gap-6 text-sm font-bold text-mid md:flex">
    <a class="hover:text-brand" href="#canales">Canales</a><a class="hover:text-brand" href="#catalogo">Catálogo</a><a class="hover:text-brand" href="#ubicacion">Ubicación</a><a class="hover:text-brand" href="#preguntas">Preguntas</a>
   </nav>
@@ -62,16 +63,15 @@ details[open] .chev{transform:rotate(180deg)}
 
 <main id="inicio">
 <section class="wall relative overflow-hidden bg-soft">
- <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/50 bg-gold/55 shadow-lg backdrop-blur-md" aria-hidden="true"></div>
  <div class="absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-navy/10" aria-hidden="true"></div>
  <div class="sec relative grid items-center gap-10 py-14 md:grid-cols-2">
   <div>
-   <div class="mb-5 flex h-36 w-36 items-center justify-center rounded-full border border-white/60 bg-gold/70 shadow-[0_8px_30px_rgba(255,184,0,.35)] backdrop-blur-md sm:h-40 sm:w-40"><img src="img/logo-dpasadita.webp" width="560" height="658" fetchpriority="high" alt="Logo de D’ Pasadita, el trío irresistible: pollo, chorizo y empanada animados en Bogotá" class="h-auto w-24 sm:w-28"></div><span class="tag">🔥 Crocancia garantizada</span>
+   <span class="tag">🔥 Crocancia garantizada</span>
    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-navy sm:text-5xl">El trío irresistible: <span class="text-brand">Empanadas congeladas</span> con relleno de verdad en Bogotá</h1>
    <p class="mt-4 max-w-xl text-lg text-mid">Empanadas listas para freír o pasar por la AirFryer, y chorizo con arepa. Para tu casa, tu negocio o tu próximo evento; negocios y eventos también las pueden pedir ya fritas. Sin miseria, con flow.</p>
    <div class="mt-6 flex flex-wrap gap-3">
     <a data-w="Hola D' Pasadita, quiero hacer un pedido en Bogotá" href="https://wa.me/573214887562" class="btn">Pedir por WhatsApp</a>
-    <a href="#catalogo" class="inline-flex items-center rounded-full border-2 border-navy px-6 py-3 font-display font-semibold text-navy hover:bg-navy hover:text-white">Ver catálogo</a>
+    <a href="#catalogo" class="inline-flex items-center rounded-full border-2 border-navy/80 bg-white/40 px-6 py-3 font-display font-semibold text-navy shadow-[0_6px_20px_rgba(0,27,72,.12)] backdrop-blur-md hover:bg-navy hover:text-white">Ver catálogo</a>
    </div>
   </div>
   <figure class="relative mx-auto w-full max-w-md">
@@ -158,13 +158,13 @@ details[open] .chev{transform:rotate(180deg)}
 <footer id="ubicacion" class="wall-dark bg-navy text-white">
  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
   <div><p class="font-display text-3xl font-bold">D’<span class="text-gold">Pasadita</span></p><p class="mt-2 text-white/80">El trío irresistible. Empanadas y chorizos en Bogotá.</p></div>
-  <address class="not-italic text-white/90"><h2 class="font-display text-xl font-semibold text-gold">Punto de despacho</h2><p class="mt-2">Calle 53 # 70-68, Bogotá<br>Sector Normandía / Engativá</p><p class="mt-2"><strong>Horario</strong><br>Lunes a jueves: 8:00 a. m. – 10:00 p. m.<br>Viernes y sábado: 8:00 a. m. – 2:00 a. m.<br>Domingo: cerrado</p><a href="https://www.google.com/maps/search/?api=1&query=Calle+53+%2370-68+Bogota" target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-gold px-5 py-2 font-display font-semibold text-navy hover:brightness-110">📍 Ver en Google Maps</a></address>
+  <address class="not-italic text-white/90"><h2 class="font-display text-xl font-semibold text-gold">Punto de despacho</h2><p class="mt-2">Calle 53 # 70-68, Bogotá<br>Sector Normandía / Engativá</p><p class="mt-2"><strong>Horario</strong><br>Lunes a jueves: 8:00 a. m. – 10:00 p. m.<br>Viernes y sábado: 8:00 a. m. – 2:00 a. m.<br>Domingo: cerrado</p><a href="https://www.google.com/maps/search/?api=1&query=Calle+53+%2370-68+Bogota" target="_blank" rel="noopener" class="mt-4 inline-block rounded-full border border-white/40 bg-gold/85 px-5 py-2 backdrop-blur-md font-display font-semibold text-navy hover:brightness-110">📍 Ver en Google Maps</a></address>
   <div><h2 class="font-display text-xl font-semibold text-gold">WhatsApp</h2><a data-w="Hola D' Pasadita, quiero hacer un pedido en Bogotá" href="https://wa.me/573214887562" class="mt-2 inline-block text-2xl font-bold hover:text-gold">321 488 7562</a><p class="mt-2 text-white/80">Pagos: Nequi, Daviplata y transferencia.<br>Domicilio: $7.000.</p></div>
  </div>
  <p class="border-t border-white/10 py-4 text-center text-sm text-white/60">© <span id="y">2026</span> D’ Pasadita. Todos los derechos reservados. Bogotá, Colombia.</p>
 </footer>
 
-<a data-w="Hola D' Pasadita, quiero hacer un pedido en Bogotá" href="https://wa.me/573214887562?text=Hola%20D'%20Pasadita,%20quiero%20hacer%20un%20pedido%20en%20Bogot%C3%A1" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg ring-4 ring-white transition hover:scale-110">
+<a data-w="Hola D' Pasadita, quiero hacer un pedido en Bogotá" href="https://wa.me/573214887562?text=Hola%20D'%20Pasadita,%20quiero%20hacer%20un%20pedido%20en%20Bogot%C3%A1" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]/85 shadow-lg ring-4 ring-white/60 backdrop-blur-md transition hover:scale-110">
  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.800 1.500 5.800 1.500 7 0 12.700-5.600 12.700-12.500S23 3 16 3zm6.300 17.600c-.3.800-1.500 1.500-2.100 1.500-.5.100-1.200.1-1.900-.1-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.9 2.200c.1.200.1.400 0 .6l-.4.600-.5.500c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.200 1.400 2.500 1.500.3.200.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l2.100 1c.3.100.5.200.6.300.1.200.1.800-.2 1.700z"/></svg>
 </a>
 
